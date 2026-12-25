@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Data Business Solutions helps organizations turn data into clear insights, useful dashboards, and confident business decisions.">
+  <meta name="theme-color" content="#0b1830">
+  <title>Data Business Solutions | Turn Data Into Decisions</title>
+  <style>
+    :root {
+      --navy:#0b1830; --navy2:#122747; --teal:#20c6b4; --ink:#152238;
+      --muted:#627087; --paper:#f5f8fc; --white:#fff; --line:#e5ebf2;
+      --shadow:0 18px 55px rgba(10,27,53,.12); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1140px,calc(100% - 40px));margin:auto}
+    .topbar{background:#071225;color:#dbe5f3;font-size:13px;padding:9px 0}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,235,242,.85)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px;color:var(--navy)}
+    .brandmark{width:39px;height:39px;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:var(--teal);font-weight:900;font-size:19px}
+    .brand small{display:block;font-size:10px;letter-spacing:1.8px;color:#718098;font-weight:700;margin-top:-3px}
+    .links{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:650;color:#40506a}
+    .links a:hover{color:#079e91}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:11px;background:var(--teal);color:#062333;font-weight:800;border:0;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn.dark{background:var(--navy);color:#fff}
+    .menu{display:none;background:none;border:0;font-size:25px;color:var(--navy)}
+    .hero{background:radial-gradient(circle at 80% 25%,rgba(32,198,180,.17),transparent 30%),linear-gradient(125deg,#09162d 0%,#10294b 65%,#0c3650 100%);color:#fff;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-170px;bottom:-300px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:91px 0 100px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#7de6dc;font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(32,198,180,.14)}
+    h1{font-size:clamp(42px,5.3vw,67px);line-height:1.06;letter-spacing:-2.6px;margin:22px 0}
+    h1 span{color:var(--teal)}
+    .hero p{font-size:17px;color:#c4d1e2;max-width:560px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn.outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.32)}
+    .trustline{margin-top:35px;color:#aebdd0;font-size:12px;display:flex;gap:22px;flex-wrap:wrap}
+    .trustline span:before{content:"✓";color:var(--teal);font-weight:900;margin-right:7px}
+    .visual{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.2);transform:rotate(1deg)}
+    .dash{background:#f8fbff;color:var(--ink);border-radius:15px;padding:20px}
+    .dash-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:18px}
+    .live{color:#078d80;background:#e0f8f3;border-radius:20px;padding:5px 9px;font-size:10px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .metric{background:#fff;border:1px solid #e8eef5;padding:12px;border-radius:11px}
+    .metric small{display:block;color:#78869a;font-size:10px}
+    .metric b{font-size:19px;color:#122747}
+    .metric em{display:block;color:#079e91;font-size:10px;font-style:normal}
+    .chartbox{margin-top:12px;background:#fff;border:1px solid #e8eef5;border-radius:12px;padding:14px}
+    .charttitle{font-size:11px;font-weight:800;margin-bottom:10px}
+    .bars{height:105px;display:flex;align-items:end;gap:10px;border-bottom:1px solid #e8eef5;padding:0 8px}
+    .bar{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#20c6b4,#159caa);min-width:10px}
+    .bar:nth-child(1){height:35%}.bar:nth-child(2){height:49%}.bar:nth-child(3){height:43%}.bar:nth-child(4){height:68%}.bar:nth-child(5){height:58%}.bar:nth-child(6){height:82%}.bar:nth-child(7){height:96%}
+    .chartlabels{display:flex;justify-content:space-between;color:#8491a3;font-size:9px;margin-top:7px}
+    section{padding:85px 0}
+    .section-head{text-align:center;max-width:690px;margin:0 auto 42px}
+    .kicker{color:#079e91;font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-1.3px;color:var(--navy);margin:12px 0}
+    .section-head p,.muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border:1px solid var(--line);border-radius:17px;padding:25px;background:#fff;transition:.2s}
+    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#ccece8}
+    .icon{width:46px;height:46px;border-radius:13px;background:#e5faf7;color:#078f84;display:grid;place-items:center;font-size:21px;margin-bottom:18px}
+    .card h3{font-size:18px;color:var(--navy);margin:0 0 9px}
+    .card p{color:var(--muted);font-size:14px;margin:0}
+    .about{background:var(--paper)}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}
+    .about-panel{background:linear-gradient(145deg,#0b1830,#15375b);border-radius:23px;padding:34px;color:#fff;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .about-panel:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(32,198,180,.4);border-radius:50%;right:-80px;bottom:-90px;box-shadow:0 0 0 35px rgba(32,198,180,.06),0 0 0 70px rgba(32,198,180,.04)}
+    .bigquote{font-size:29px;line-height:1.25;font-weight:750;letter-spacing:-.7px;position:relative;z-index:1}
+    .about-panel small{color:#a9bed4;position:relative;z-index:1}
+    .about-copy h2{margin-top:10px}
+    .checklist{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:25px}
+    .check{font-size:14px;font-weight:700;color:#34445d}
+    .check:before{content:"✓";display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#ddf8f3;color:#078f84;margin-right:8px;font-size:12px}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{border-top:2px solid #b9eee7;padding-top:18px}
+    .step b{color:#079e91;font-size:12px;letter-spacing:1px}
+    .step h3{color:var(--navy);margin:9px 0 6px;font-size:17px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .cta{background:linear-gradient(120deg,#0b1830,#12395a);color:#fff;padding:62px 0}
+    .cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta h2{color:#fff;max-width:650px;margin:0 0 10px}
+    .cta p{color:#b9c9dc;margin:0}
+    .contact{background:var(--paper)}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px}
+    .contact-info h2{margin-top:10px}
+    .contact-item{display:flex;gap:13px;margin:22px 0;color:#4e5e74;font-size:14px}
+    .contact-item strong{display:block;color:var(--navy)}
+    form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 35px rgba(10,27,53,.05)}
+    .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    label{display:block;font-size:12px;font-weight:800;color:#40506a;margin:0 0 7px}
+    input,textarea,select{width:100%;padding:13px 14px;border:1px solid #dce4ed;border-radius:10px;font:inherit;font-size:14px;color:var(--ink);background:#fff;margin-bottom:16px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:#20b9aa;box-shadow:0 0 0 3px rgba(32,198,180,.12)}
+    textarea{min-height:115px;resize:vertical}
+    .formnote{font-size:11px;color:#7b8798;margin:10px 0 0}
+    footer{background:#071225;color:#aebdd0;padding:27px 0;font-size:12px}
+    footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    footer strong{color:#fff}
+    @media(max-width:850px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.hero-grid{padding:65px 0}.visual{max-width:590px}.cards{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(2,1fr)}.links{gap:15px}}
+    @media(max-width:620px){.wrap{width:min(100% - 30px,1140px)}nav{height:67px}.menu{display:block}.links{display:none;position:absolute;top:67px;left:0;right:0;background:#fff;padding:18px 22px 24px;box-shadow:0 15px 20px rgba(10,27,53,.1);flex-direction:column;align-items:flex-start}.links.open{display:flex}.navcta{display:none}.hero-grid{padding:55px 0 65px}h1{letter-spacing:-1.7px}.hero p{font-size:15px}.metrics{gap:6px}.metric{padding:9px}.metric b{font-size:16px}section{padding:65px 0}.cards{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.about-grid{gap:28px}.checklist{grid-template-columns:1fr}.cta-inner{align-items:flex-start;flex-direction:column}.fieldrow{grid-template-columns:1fr;gap:0}form{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Business Analytics • Insights • Better Decisions</span><span>Helping teams make data work for business</span></div></div>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home"><span class="brandmark">BA</span><span>DATA BUSINESS<small>SOLUTIONS</small></span></a>
+      <button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+      <div class="links">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#approach">Our Approach</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn navcta" href="#contact">Discuss a project ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Clarity from your business data</div>
+          <h1>Turn your data into <span>better decisions.</span></h1>
+          <p>We help businesses bring their data together, uncover meaningful insights, and build practical analytics that support smarter decisions and stronger performance.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Let’s talk about your goals ↗</a><a class="btn outline" href="#services">Explore our services</a></div>
+          <div class="trustline"><span>Clear, actionable insights</span><span>Practical business focus</span><span>Solutions built around you</span></div>
+        </div>
+        <div class="visual" aria-label="Illustrative analytics dashboard">
+          <div class="dash">
+            <div class="dash-head"><span>Business performance overview</span><span class="live">● SAMPLE VIEW</span></div>
+            <div class="metrics">
+              <div class="metric"><small>Revenue</small><b>₹—</b><em>Sample metric</em></div>
+              <div class="metric"><small>Growth</small><b>—%</b><em>Sample metric</em></div>
+              <div class="metric"><small>Efficiency</small><b>—</b><em>Sample metric</em></div>
+            </div>
+            <div class="chartbox"><div class="charttitle">Illustrative performance trend</div><div class="bars"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div><div class="chartlabels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">What we do</div><h2>Analytics that moves your business forward</h2><p>From scattered spreadsheets to clear performance views, we help turn business questions into useful analysis and action.</p></div>
+        <div class="cards">
+          <article class="card"><div class="icon">▦</div><h3>Business Intelligence</h3><p>Bring key business information into clear reports and dashboards that make performance easier to understand.</p></article>
+          <article class="card"><div class="icon">◫</div><h3>Data Visualization</h3><p>Make complex information easier to explore through thoughtful charts, visual reports, and interactive views.</p></article>
+          <article class="card"><div class="icon">⌁</div><h3>Power BI Solutions</h3><p>Design practical Power BI dashboards and reporting experiences around your business metrics and users.</p></article>
+          <article class="card"><div class="icon">▤</div><h3>Excel & Reporting Automation</h3><p>Streamline repetitive reporting tasks and improve consistency across spreadsheet-based workflows.</p></article>
+          <article class="card"><div class="icon">↗</div><h3>Performance Analysis</h3><p>Understand trends, track KPIs, and identify opportunities to improve business performance.</p></article>
+          <article class="card"><div class="icon">◎</div><h3>Analytics Consulting</h3><p>Get help defining useful metrics, organizing data needs, and choosing an analytics approach that fits.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-panel"><div class="eyebrow"><span class="dot"></span> Our purpose</div><div class="bigquote">Good decisions start with the right questions — and data you can trust.</div><small>Data Business Solutions</small></div>
+        <div class="about-copy"><div class="kicker">About us</div><h2>Make information useful. Make decisions with confidence.</h2><p class="muted">Data Business Solutions is a consultancy concept focused on helping organizations get more value from their data. We connect business needs with clear analysis, understandable reporting, and practical recommendations.</p><p class="muted">Our approach starts with understanding your goals, the questions you need answered, and the information available today. Then we shape an analytics solution around what will be useful to your team.</p>
+          <div class="checklist"><div class="check">Business-first thinking</div><div class="check">Clear communication</div><div class="check">Useful reporting</div><div class="check">Practical recommendations</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">How we work</div><h2>A straightforward path from question to insight</h2><p>A collaborative process designed to keep the work focused on your business priorities.</p></div>
+        <div class="process">
+          <div class="step"><b>01 / DISCOVER</b><h3>Understand the goal</h3><p>Discuss your business questions, users, existing reports, and desired outcomes.</p></div>
+          <div class="step"><b>02 / ORGANIZE</b><h3>Review the data</h3><p>Understand available data sources, definitions, quality, and reporting needs.</p></div>
+          <div class="step"><b>03 / BUILD</b><h3>Create the solution</h3><p>Develop analysis, dashboards, or reporting workflows aligned to the agreed scope.</p></div>
+          <div class="step"><b>04 / IMPROVE</b><h3>Turn insight into action</h3><p>Walk through findings and refine the solution based on feedback and evolving needs.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta-inner"><div><h2>Have a business question your data could help answer?</h2><p>Let’s discuss what you’re trying to understand and where analytics can help.</p></div><a class="btn" href="#contact">Start a conversation ↗</a></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-info"><div class="kicker">Contact</div><h2>Let’s talk about your analytics needs.</h2><p class="muted">Share a little about your business challenge, reporting needs, or project idea. We’ll use it as a starting point for a conversation.</p>
+          <div class="contact-item"><div class="icon">✉</div><div><strong>Email</strong><span>shukla00nitesh@gmail.com</span></div></div>
+          <div class="contact-item"><div class="icon">⌖</div><div><strong>Location</strong><span>Ankleshwar, Bharuch, Gujarat, India</span></div></div>
+          <div class="contact-item"><div class="icon">◷</div><div><strong>Availability</strong><span>By appointment</span></div></div>
+        </div>
+        <form id="contactForm">
+          <div class="fieldrow"><div><label for="name">Your name</label><input id="name" name="name" placeholder="Full name" required></div><div><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div></div>
+          <label for="company">Company (optional)</label><input id="company" name="company" placeholder="Your company">
+          <label for="need">What can we help with?</label><select id="need" name="need"><option>Business intelligence / dashboards</option><option>Power BI reporting</option><option>Excel automation</option><option>Data visualization</option><option>Performance analysis</option><option>Analytics consulting</option><option>Other</option></select>
+          <label for="message">Tell us about your needs</label><textarea id="message" name="message" placeholder="A short description of your goals or challenge..." required></textarea>
+          <button class="btn dark" type="submit">Prepare enquiry email ↗</button>
+          <p class="formnote">This demo form opens your email application. Add your real business email address in the website code before publishing.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> <strong>Data Business Solutions</strong>. All rights reserved.</span><span>Clear insights. Better decisions.</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const recipient = 'shukla00nitesh@gmail.com';
+      const subject = encodeURIComponent('Website enquiry: ' + data.get('need'));
+      const body = encodeURIComponent(
+        'Name: ' + data.get('name') + '\\nEmail: ' + data.get('email') +
+        '\\nCompany: ' + data.get('company') + '\\nService: ' + data.get('need') +
+        '\\n\\nMessage:\\n' + data.get('message')
+      );
+      window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
